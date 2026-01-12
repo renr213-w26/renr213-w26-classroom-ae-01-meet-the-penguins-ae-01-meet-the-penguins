@@ -1,0 +1,34 @@
+# R files
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# Quarto/R Markdown files
+*.html
+*.pdf
+*_files/
+*_cache/
+/.quarto/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*~
+*.swp
+*.swo
+
+# Instructor-only files (uncomment before using as student template)
+# INSTRUCTOR.md
+# QUICKSTART.md
+# *-solutions.qmd
+# *-solutions.Rmd

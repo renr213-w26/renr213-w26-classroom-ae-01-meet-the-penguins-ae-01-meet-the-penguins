@@ -1,0 +1,174 @@
+---
+title: "AE 01: Meet the Penguins - Solutions"
+author: "Instructor"
+date: today
+format: html
+editor: visual
+---
+
+## Introduction
+
+In this application exercise, we'll explore the Palmer Penguins dataset. This dataset contains measurements of penguins from three species across three islands in Antarctica.
+
+## Setup
+
+First, let's load the necessary packages:
+
+```{r}
+#| label: load-packages
+#| message: false
+
+library(tidyverse)
+library(palmerpenguins)
+```
+
+## Exploring the Data
+
+### Exercise 1: View the data
+
+Use the `glimpse()` function to view the structure of the penguins dataset.
+
+```{r}
+#| label: glimpse-data
+
+glimpse(penguins)
+```
+
+**Question:** How many observations (rows) and variables (columns) are in the dataset?
+
+**Answer:** There are 344 observations and 8 variables in the dataset.
+
+### Exercise 2: Summary statistics
+
+Use the `summary()` function to get summary statistics for the penguins dataset.
+
+```{r}
+#| label: summary-stats
+
+summary(penguins)
+```
+
+**Question:** What is the average body mass of penguins in the dataset?
+
+**Answer:** The average body mass is 4,202 grams (4.202 kg).
+
+## Data Visualization
+
+### Exercise 3: Distribution of penguin species
+
+Create a bar plot showing the count of each penguin species in the dataset.
+
+```{r}
+#| label: species-count
+
+ggplot(penguins, aes(x = species)) +
+  geom_bar() +
+  labs(
+    title = "Distribution of Penguin Species",
+    x = "Species",
+    y = "Count"
+  ) +
+  theme_minimal()
+```
+
+**Question:** Which species is most common in the dataset?
+
+**Answer:** Adelie penguins are the most common with 152 observations.
+
+### Exercise 4: Flipper length vs body mass
+
+Create a scatter plot showing the relationship between flipper length and body mass.
+
+```{r}
+#| label: flipper-mass-plot
+
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
+  geom_point() +
+  labs(
+    title = "Relationship between Flipper Length and Body Mass",
+    x = "Flipper Length (mm)",
+    y = "Body Mass (g)"
+  ) +
+  theme_minimal()
+```
+
+**Question:** What relationship do you observe between flipper length and body mass?
+
+**Answer:** There is a positive relationship - penguins with longer flippers tend to have higher body mass.
+
+### Exercise 5: Species comparison
+
+Modify the scatter plot from Exercise 4 to color the points by species.
+
+```{r}
+#| label: flipper-mass-species
+
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g, color = species)) +
+  geom_point() +
+  labs(
+    title = "Relationship between Flipper Length and Body Mass by Species",
+    x = "Flipper Length (mm)",
+    y = "Body Mass (g)",
+    color = "Species"
+  ) +
+  theme_minimal()
+```
+
+**Question:** Do the different species show different patterns in the relationship between flipper length and body mass?
+
+**Answer:** Yes, different species cluster in different regions. Gentoo penguins are generally larger with longer flippers and higher body mass. Adelie penguins tend to be smaller, and Chinstrap penguins fall in between.
+
+## Data Manipulation
+
+### Exercise 6: Filter data
+
+Create a new dataset containing only Adelie penguins.
+
+```{r}
+#| label: filter-adelie
+
+adelie_penguins <- penguins |>
+  filter(species == "Adelie")
+
+glimpse(adelie_penguins)
+```
+
+### Exercise 7: Calculate averages
+
+Calculate the average bill length for each species.
+
+```{r}
+#| label: avg-bill-length
+
+penguins |>
+  group_by(species) |>
+  summarize(avg_bill_length = mean(bill_length_mm, na.rm = TRUE))
+```
+
+**Question:** Which species has the longest average bill length?
+
+**Answer:** Chinstrap penguins have the longest average bill length at 48.8 mm.
+
+## Bonus Challenge
+
+Create a visualization that shows the distribution of body mass for each species using boxplots.
+
+```{r}
+#| label: body-mass-boxplot
+
+ggplot(penguins, aes(x = species, y = body_mass_g, fill = species)) +
+  geom_boxplot() +
+  labs(
+    title = "Distribution of Body Mass by Species",
+    x = "Species",
+    y = "Body Mass (g)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+## Reflection
+
+**Question:** What is one interesting thing you learned about the Palmer Penguins from this exercise?
+
+**Answer:** Sample answers might include: the clear clustering by species, the positive correlation between flipper length and body mass, the size differences between species, etc.

@@ -1,0 +1,134 @@
+---
+title: "AE 01: Meet the Penguins"
+author: "Your Name Here"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+## Introduction
+
+In this application exercise, we'll explore the Palmer Penguins dataset. This dataset contains measurements of penguins from three species across three islands in Antarctica.
+
+## Setup
+
+First, let's load the necessary packages:
+
+```{r load-packages, message=FALSE}
+library(tidyverse)
+library(palmerpenguins)
+```
+
+## Exploring the Data
+
+### Exercise 1: View the data
+
+Use the `glimpse()` function to view the structure of the penguins dataset.
+
+```{r glimpse-data}
+# Your code here
+
+```
+
+**Question:** How many observations (rows) and variables (columns) are in the dataset?
+
+**Answer:** *Write your answer here*
+
+### Exercise 2: Summary statistics
+
+Use the `summary()` function to get summary statistics for the penguins dataset.
+
+```{r summary-stats}
+# Your code here
+
+```
+
+**Question:** What is the average body mass of penguins in the dataset?
+
+**Answer:** *Write your answer here*
+
+## Data Visualization
+
+### Exercise 3: Distribution of penguin species
+
+Create a bar plot showing the count of each penguin species in the dataset.
+
+```{r species-count}
+# Your code here
+# Hint: Use ggplot() with geom_bar()
+
+```
+
+**Question:** Which species is most common in the dataset?
+
+**Answer:** *Write your answer here*
+
+### Exercise 4: Flipper length vs body mass
+
+Create a scatter plot showing the relationship between flipper length and body mass.
+
+```{r flipper-mass-plot}
+# Your code here
+# Hint: Use ggplot() with geom_point()
+# Use flipper_length_mm on x-axis and body_mass_g on y-axis
+
+```
+
+**Question:** What relationship do you observe between flipper length and body mass?
+
+**Answer:** *Write your answer here*
+
+### Exercise 5: Species comparison
+
+Modify the scatter plot from Exercise 4 to color the points by species.
+
+```{r flipper-mass-species}
+# Your code here
+# Hint: Add color = species inside aes()
+
+```
+
+**Question:** Do the different species show different patterns in the relationship between flipper length and body mass?
+
+**Answer:** *Write your answer here*
+
+## Data Manipulation
+
+### Exercise 6: Filter data
+
+Create a new dataset containing only Adelie penguins.
+
+```{r filter-adelie}
+# Your code here
+# Hint: Use filter()
+
+```
+
+### Exercise 7: Calculate averages
+
+Calculate the average bill length for each species.
+
+```{r avg-bill-length}
+# Your code here
+# Hint: Use group_by() and summarize()
+
+```
+
+**Question:** Which species has the longest average bill length?
+
+**Answer:** *Write your answer here*
+
+## Bonus Challenge
+
+Create a visualization that shows the distribution of body mass for each species using boxplots.
+
+```{r body-mass-boxplot}
+# Your code here
+# Hint: Use ggplot() with geom_boxplot()
+
+```
+
+## Reflection
+
+**Question:** What is one interesting thing you learned about the Palmer Penguins from this exercise?
+
+**Answer:** *Write your answer here*
